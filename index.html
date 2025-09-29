@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwality Wall's - Taste the Joy!</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+        <img scr="C:\Users\gupta\Downloads\k.jpg"                 }
+        body {
+            font-family: 'HELVETICA', VERDANA;
+            background-color: #000000;
+        }
+        .product-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .ugc-photo {
+            transition: transform 0.3s ease-in-out;
+            aspect-ratio: 1 / 1; /* Square images */
+        }
+        .ugc-photo:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+        .builder-option {
+            transition: all 0.2s;
+        }
+        .builder-option.active {
+            border-width: 4px;
+            border-color: var(--kw-pink);
+            box-shadow: 0 0 10px var(--kw-pink);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mock Hero Section (Top of Page) -->
+    <header class="bg-gradient-to-r from-pink-400 to-yellow-300 py-16 text-center shadow-lg">
+        <h1 class="text-6xl font-extrabold text-white tracking-tight drop-shadow-lg">
+            Kwality Wall's
+        </h1>
+        <p class="mt-3 text-xl font-semibold text-white/90">
+            Taste the Joy. Every Scoop, Every Bite.
+        </p>
+    </header>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- START: Redesigned Bottom Section -->
+    <!-- ------------------------------------------------------------------ -->
+
+    <main class="container mx-auto px-4 py-16">
+
+        <!-- 1. Product Showcase: Irresistible Grid -->
+        <section class="mb-20">
+            <h2 class="text-5xl font-extrabold text-white text-center mb-12">
+                Explore Our Delicious Delights!
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                
+                <!-- Product Card 1: Cornetto (Pops & Sticks) -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-xl" onclick="showProductDetails('Cornetto')">
+                    <img src="C:\Users\gupta\Downloads\ICE CREAM 12.jpg" alt="Close-up photo of a rich chocolate Cornetto cone" class="w-full h-auto object-cover transform hover:scale-105 transition duration-500">
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-bold text-gray-800">ICONIC CORNETTO</h3>
+                        <p class="text-sm text-gray-500">Creamy cone with a choco-tip.</p>
+                        <button class="mt-3 w-full bg-pink-500 hover:bg-pink-600 text-white font-SANS-SERIF; py-2 rounded-lg transition duration-200">Shop Now</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 2: Family Tub (Tubs & Packs) -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-xl" onclick="showProductDetails('Family Tub')">
+                    <img src="C:\Users\gupta\Downloads\ICE CREAM 13.jpg" alt="Image of a large family dessert tub being scooped" class="w-full h-auto object-cover transform hover:scale-105 transition duration-500">
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-bold text-gray-800">ICE CREAM CAKE </h3>
+                        <p class="text-sm text-gray-500">Perfect for sharing (or not!).</p>
+                        <button class="mt-3 w-full bg-indigo-500 hover:bg-indigo-600 text-white font-SANS-SERIF; py-2 rounded-lg transition duration-200">View Flavors</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 3: Sundae Cup (Sundaes & Cups) -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-xl" onclick="showProductDetails('Sundae')">
+                    <img src="C:\Users\gupta\Downloads\ICE CREAM 14.jpg" alt="Bright photo of a Kulfi Sundae cup with toppings" class="w-full h-auto object-cover transform hover:scale-105 transition duration-500">
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-bold text-gray-800">CASSATA</h3>
+                        <p class="text-sm text-gray-500">Layers of colour.</p>
+                        <button class="mt-3 w-full bg-yellow-500 hover:bg-yellow-600 text-gray-800 font-SANS-SERIF; py-2 rounded-lg transition duration-200">Find a Store</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 4: Ice Cream Cake (Cakes & Desserts) -->
+                <div class="product-card bg-white rounded-xl overflow-hidden shadow-xl" onclick="showProductDetails('Cake')">
+                    <img src="C:\Users\gupta\Downloads\ICE CREAM 15.jpg"alt="Elegant photo of a beautiful ice cream cake being sliced" class="w-full h-auto object-cover transform hover:scale-105 transition duration-500">
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-bold text-gray-800">LIFE IS SWEET</h3>
+                        <p class="text-sm text-gray-500">The ultimate party starter.</p>
+                        <button class="mt-3 w-full bg-red-500 hover:bg-red-600 text-white font-SANS-SERIF; py-2 rounded-lg transition duration-200">Order Custom</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 2. Interactive & Engaging Modules -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+
+            <!-- 2A. "Mix & Match" Flavor Builder -->
+            <div class="bg-white p-6 md:p-10 rounded-2xl shadow-2xl">
+                <h3 class="text-3xl font-extrabold text-gray-800 mb-6 text-center">
+                    🍦 Mix & Match Your Dream Treat
+                </h3>
+                
+                <!-- Treat Preview Area -->
+                <div class="bg-gray-100 p-6 rounded-xl mb-6 flex justify-center items-center h-48">
+                    <img id="builder-image" src="https://placehold.co/150x150/EC4899/ffffff?text=Base" alt="Your custom built ice cream treat" class="h-32 w-32 object-contain transition-all duration-300">
+                </div>
+
+                <!-- Builder Steps -->
+                <div class="space-y-6">
+                    <!-- Step 1: Choose Base -->
+                    <div>
+                        <p class="font-bold text-lg mb-2 text-kw-brown">1. Choose Your Base</p>
+                        <div class="flex space-x-4">
+                            <button id="base-cone" data-base="cone" class="builder-option active flex-1 p-3 border-4 border-kw-pink rounded-lg bg-pink-50 hover:bg-pink-100" onclick="updateBuilder('base', 'cone')">Cone</button>
+                            <button id="base-stick" data-base="stick" class="builder-option flex-1 p-3 border-4 border-transparent rounded-lg bg-pink-50 hover:bg-pink-100" onclick="updateBuilder('base', 'stick')">Stick</button>
+                            <button id="base-cup" data-base="cup" class="builder-option flex-1 p-3 border-4 border-transparent rounded-lg bg-pink-50 hover:bg-pink-100" onclick="updateBuilder('base', 'cup')">Cup</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Choose Flavor -->
+                    <div>
+                        <p class="font-bold text-lg mb-2 text-kw-brown">2. Choose Your Flavor</p>
+                        <div class="flex space-x-4">
+                            <button id="flavor-choco" data-flavor="choco" class="builder-option active flex-1 p-3 border-4 border-kw-pink rounded-lg bg-yellow-50 hover:bg-yellow-100" onclick="updateBuilder('flavor', 'choco')">Chocolate</button>
+                            <button id="flavor-mango" data-flavor="mango" class="builder-option flex-1 p-3 border-4 border-transparent rounded-lg bg-yellow-50 hover:bg-yellow-100" onclick="updateBuilder('flavor', 'mango')">Mango</button>
+                            <button id="flavor-vanilla" data-flavor="vanilla" class="builder-option flex-1 p-3 border-4 border-transparent rounded-lg bg-yellow-50 hover:bg-yellow-100" onclick="updateBuilder('flavor', 'vanilla')">Vanilla</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Choose Topping -->
+                    <div>
+                        <p class="font-bold text-lg mb-2 text-kw-brown">3. Add a Topping</p>
+                        <div class="flex space-x-4">
+                            <button id="topping-nuts" data-topping="nuts" class="builder-option active flex-1 p-3 border-4 border-kw-pink rounded-lg bg-green-50 hover:bg-green-100" onclick="updateBuilder('topping', 'nuts')">Nuts</button>
+                            <button id="topping-sauce" data-topping="sauce" class="builder-option flex-1 p-3 border-4 border-transparent rounded-lg bg-green-50 hover:bg-green-100" onclick="updateBuilder('topping', 'sauce')">Sauce</button>
+                            <button id="topping-sprinkles" data-topping="sprinkles" class="builder-option flex-1 p-3 border-4 border-transparent rounded-lg bg-green-50 hover:bg-green-100" onclick="updateBuilder('topping', 'sprinkles')">Sprinkles</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="mt-8 w-full bg-yellow-500 hover:bg-yellow-600 text-gray-800 font-extrabold py-4 rounded-xl shadow-md transform hover:scale-[1.01] transition duration-300" onclick="filterProducts()">
+                    See Real Products Like This!
+                </button>
+            </div>
+
+            <!-- 2B. "Life's Little Celebrations" Photo Wall -->
+            <div class="bg-white p-6 md:p-10 rounded-2xl shadow-2xl">
+                <h3 class="text-3xl font-extrabold text-gray-800 mb-6 text-center">
+                    &#127846; Life's Little Celebrations
+                </h3>
+                <p class="text-center text-gray-600 mb-6">
+                    See how our treats make moments special. Share yours with **#KWsMoments**!
+                </p>
+
+                <!-- Masonry-style Grid (Simulated with Tailwind Grid) -->
+                <div class="grid grid-cols-3 gap-3">
+                    <img src="C:\Users\gupta\Downloads\ice cream 1.jpg" alt="Ice cream at a birthday party" class="ugc-photo rounded-lg object-cover shadow-md">
+                    <img src="C:\Users\gupta\Downloads\ice cream 2.jpg" alt="Kids enjoying popsicles outside" class="ugc-photo rounded-lg object-cover shadow-md">
+                    <img src="C:\Users\gupta\Downloads\ice cream 3.jpg" alt="Close-up of a Magnum" class="ugc-photo rounded-lg object-cover shadow-md">
+                    <img src= "C:\Users\gupta\Downloads\ice cream 4.jpg"alt="Dessert tub on a cozy night" class="ugc-photo rounded-lg object-cover shadow-md">
+                    <img src="C:\Users\gupta\Downloads\ice cream 5.jpg" alt="Ice cream with friends" class="ugc-photo rounded-lg object-cover shadow-md">
+                    <img src="C:\Users\gupta\Downloads\ice cream 5.jpg" alt="A decorated ice cream cake" class="ugc-photo rounded-lg object-cover shadow-md">
+                    <img src="C:\Users\gupta\Downloads\ice cream 8.jpg" alt="Sundae cup in the sun" class="ugc-photo rounded-lg object-cover shadow-md">
+                    <img src="C:\Users\gupta\Downloads\ice cream 9.jpg" alt="Cornetto cone held up high" class="ugc-photo rounded-lg object-cover shadow-md">
+                    <img src="C:\Users\gupta\Downloads\ice cream 10.jpg" alt="Couple sharing dessert" class="ugc-photo rounded-lg object-cover shadow-md">
+                </div>
+
+                <button class="mt-8 w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 rounded-xl transition duration-200">
+                    Share Your Moment!
+                </button>
+            </div>
+        </section>
+
+    </main>
+<footer class="bg-gray-800 text-white pt-10 pb-4 mt-8">
+        <div class="container mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 border-b border-gray-700 pb-8">
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-pink-400">Kwality Wall's</h4>
+                <p class="text-sm text-gray-400">Taste the Joy since 1956. Bringing smiles, one scoop at a time. A Unilever brand.</p>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-semibold mb-4 text-yellow-300">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-pink-400 transition duration-150">Our Flavours</a></li>
+                    <li><a href="#" class="hover:text-pink-400 transition duration-150">Order Online</a></li>
+                    <li><a href="#" class="hover:text-pink-400 transition duration-150">Kwality Wall's History</a></li>
+                    <li><a href="#" class="hover:text-pink-400 transition duration-150">Wholesale & B2B</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-4 text-yellow-300">Support</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-pink-400 transition duration-150">FAQ & Contact Us</a></li>
+                    <li><a href="#" class="hover:text-pink-400 transition duration-150">Privacy Notice</a></li>
+                    <li><a href="#" class="hover:text-pink-400 transition duration-150">Cookie Policy</a></li>
+                    <li><a href="#" class="hover:text-pink-400 transition duration-150">Terms of Use</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-lg font-semibold mb-4 text-yellow-300">Follow Us</h4>
+                <div class="flex space-x-4 text-2xl">
+                    <a href="#" class="hover:text-pink-400 transition duration-150" aria-label="Facebook">📘</a>
+                    <a href="#" class="hover:text-pink-400 transition duration-150" aria-label="Instagram">📸</a>
+                    <a href="#" class="hover:text-pink-400 transition duration-150" aria-label="Twitter">🐦</a>
+                    <a href="#" class="hover:text-pink-400 transition duration-150" aria-label="YouTube">▶️</a>
+                </div>
+                <p class="mt-4 text-sm text-gray-400">Sign up for exclusive offers and news!</p>
+                <button class="mt-2 text-sm bg-pink-500 hover:bg-pink-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 mt-4 text-center text-gray-500 text-xs">
+            &copy; 2025 Kwality Wall's. All Rights Reserved.
+        </div>
+    </footer>
+
+    <footer class="bg-red-600 w-full sticky bottom-0 z-10 shadow-inner">
+        <div class="container mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center">
+           
+    
+    <!-- 3. Final Call-to-Action: Treat Locator Bar -->
+    <footer class="bg-red-600 w-full sticky bottom-0 z-10 shadow-inner">
+        <div class="container mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-xl font-bold text-white mb-4 md:mb-0">
+                Craving a Treat Right Now?
+            </p>
+            <button class="bg-yellow-300 hover:bg-yellow-400 text-red-800 font-extrabold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition duration-300" onclick="openLocator()">
+                📍 Find a Store Near You!
+            </button>
+        </div>
+    </footer>
+    
+    <!-- Custom Modal/Message Box (replacing alert()) -->
+    <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm mx-4 transform transition-all duration-300 scale-100">
+            <h4 id="modal-title" class="text-2xl font-bold mb-4 text-kw-pink"></h4>
+            <p id="modal-text" class="text-gray-600 mb-6"></p>
+            <button class="w-full bg-pink-500 hover:bg-orange-600 text-black font-semibold py-3 rounded-lg" onclick="closeModal()">
+                Got It!
+            </button>
+        </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- END: Redesigned Bottom Section -->
+    <!-- ------------------------------------------------------------------ -->
+
+    <script>
+        // Global state for the Mix & Match builder
+        let builderState = {
+            base: 'cone',
+            flavor: 'choco',
+            topping: 'nuts'
+        };
+
+        // --- Utility Functions for Modals ---
+
+        function showMessage(title, message) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-text').textContent = message;
+            document.getElementById('message-modal').classList.remove('hidden');
+            document.getElementById('message-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('message-modal').classList.add('hidden');
+            document.getElementById('message-modal').classList.remove('flex');
+        }
+
+        function showProductDetails(productName) {
+            showMessage(
+                `Product Details: ${productName}`,
+                `You clicked to view details for the ${productName} category. This would open a gallery or a dedicated product page showcasing all variants.`
+            );
+        }
+
+        function openLocator() {
+            showMessage(
+                "Find Kwality Wall's Near You",
+                "This would activate a map-based locator using your current location to show nearby stores or delivery options for a quick treat!"
+            );
+        }
+
+        // --- Mix & Match Builder Logic ---
+
+        function updateBuilder(category, value) {
+            // 1. Update internal state
+            builderState[category] = value;
+            
+            // 2. Update button styling (highlight active button)
+            document.querySelectorAll(`.builder-option[data-${category}]`).forEach(btn => {
+                btn.classList.remove('active', 'border-kw-pink');
+                btn.classList.add('border-transparent');
+            });
+            document.getElementById(`${category}-${value}`).classList.add('active', 'border-kw-pink');
+            document.getElementById(`${category}-${value}`).classList.remove('border-transparent');
+
+            // 3. Update the visual preview (simplified placeholder logic)
+            const previewImage = document.getElementById('builder-image');
+            
+            let colorMap = {
+                cone: 'EC4899', // Pink
+                stick: '8B5CF6', // Purple
+                cup: 'FBBF24',  // Yellow
+                choco: '553311', // Brown
+                mango: 'FBBF24', // Yellow
+                vanilla: 'E5E7EB', // Gray/White
+                nuts: '553311',
+                sauce: 'EC4899',
+                sprinkles: '3B82F6'
+            };
+
+            // Use the base color for the background and the flavor/topping color for the text
+            const bgColor = colorMap[builderState.base];
+            const fgText = colorMap[builderState.flavor] || 'FFFFFF'; // Fallback text color
+            
+            previewImage.src = `https://placehold.co/150x150/${bgColor}/${fgText}?text=${builderState.flavor.toUpperCase()}%0A${builderState.base.toUpperCase()}%0Awith%0A${builderState.topping.toUpperCase()}`;
+            
+            console.log(`Builder updated: ${JSON.stringify(builderState)}`);
+        }
+
+        function filterProducts() {
+             showMessage(
+                "Matching Products Found!",
+                `Based on your selection (${builderState.flavor} ${builderState.base} with ${builderState.topping}), we would filter the product showcase above to show Cornetto Chocó, Magnum, or similar tubs!`
+            );
+        }
+
+        // Initialize builder state on load
+        window.onload = () => {
+            updateBuilder('base', 'cone');
+            updateBuilder('flavor', 'choco');
+            updateBuilder('topping', 'nuts');
+        };
+    </script>
+</body>
+</html>
